@@ -1,0 +1,53 @@
+const questions = [
+  {
+    question: "What is the capital of France?",
+    options: ["Berlin", "Madrid", "Paris", "Rome"],
+    answer: "Paris"
+  },
+  {
+    question: "What is 5 x 6?",
+    options: ["28", "30", "32", "35"],
+    answer: "30"
+  },
+  {
+    question: "Which planet is closest to the Sun?",
+    options: ["Venus", "Earth", "Mars", "Mercury"],
+    answer: "Mercury"
+  }
+];
+
+let current = 0;
+let score = 0;
+let selected = null;
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById("question").innerHTML = `<h3>Q${current + 1}: ${q.question}</h3>`;
+  document.getElementById("options").innerHTML = q.options
+    .map(opt => `<div class="option" onclick="selectAnswer(this, '${opt}')">${opt}</div>`)
+    .join("");
+  document.getElementById("score").innerText = "";
+  selected = null;
+}
+
+function selectAnswer(el, opt) {
+  document.querySelectorAll(".option").forEach(o => o.style.background = "");
+  el.style.background = "#dbeafe";
+  selected = opt;
+}
+
+function nextQuestion() {
+  if (!selected) { alert("Please select an answer!"); return; }
+  if (selected === questions[current].answer) score++;
+  current++;
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("question").innerHTML = `<h2>Quiz Complete!</h2>`;
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("next-btn").style.display = "none";
+    document.getElementById("score").innerHTML = `<h3>Your score: ${score} / ${questions.length}</h3>`;
+  }
+}
+
+loadQuestion();
